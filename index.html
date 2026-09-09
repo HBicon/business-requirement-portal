@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="业务需求智能提交平台 Gate 3 产品评审站">
+  <title>业务需求智能提交平台 | 产品评审站</title>
+  <link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-mark">REQ</span><span class="brand-label">产品评审站</span></a>
+      <nav class="header-nav" aria-label="页面目录">
+        <a href="#delivery">评审材料</a>
+        <a href="#prototype-preview">原型预览</a>
+        <a href="#review">阶段门禁</a>
+        <a href="#scope">一期边界</a>
+      </nav>
+      <a class="header-action" href="prototype/">进入原型 →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-inner">
+        <p class="eyebrow">REQ-20260907-001 · Gate 3 执行就绪评审</p>
+        <h1>业务需求智能提交平台</h1>
+        <p class="hero-summary">业务人员通过独立账号提交诉求，由产品大师完成 5W2H 澄清与四层分析；确认后自动创建云效“客户诉求”，通过钉钉机器人触达所选产品经理，并持续关联“产品类型需求”和上线进度。</p>
+        <div class="hero-meta"><span>版本 v0.9</span><span>Gate 1、Gate 2 已通过</span><span>Gate 3 待评审</span><span>更新于 2026-09-08</span><span>Owner 待指定</span></div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="项目关键结论">
+      <div class="facts-inner">
+        <div class="fact"><p class="fact-label">AI 分析</p><p class="fact-value">四层需求</p><p class="fact-note">产品大师强制调用</p></div>
+        <div class="fact"><p class="fact-label">云效入口</p><p class="fact-value">客户诉求</p><p class="fact-note">正式提交后幂等创建</p></div>
+        <div class="fact"><p class="fact-label">开发承接</p><p class="fact-value">产品类型需求</p><p class="fact-note">产品经理创建并关联</p></div>
+        <div class="fact"><p class="fact-label">通知节点</p><p class="fact-value">3 类事件</p><p class="fact-note">配置钉钉机器人执行</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="delivery">
+      <div class="section-head">
+        <p class="section-index">01 · 五份材料</p>
+        <h2>从业务范围追踪到研发验收</h2>
+        <p class="section-description">Proposal 与原型已通过 Gate 2；Specification、测试用例和精简 PRD 正在等待 Gate 3 评审。技术参数和真实接口能力仍以阻断项清单为准。</p>
+      </div>
+      <div class="artifact-grid">
+        <a class="artifact proposal" href="proposal/">
+          <div class="artifact-top"><span class="artifact-number">01</span><span class="artifact-status">Gate 2 已确认</span></div>
+          <h3>Proposal</h3><p class="artifact-role">问题、范围与关键决策</p>
+          <p class="artifact-description">说明为什么做、为谁做、做什么与不做什么，保留完整澄清和版本记录。</p>
+          <div class="artifact-open"><span>阅读方案</span><span>→</span></div>
+        </a>
+        <a class="artifact prototype" href="prototype/">
+          <div class="artifact-top"><span class="artifact-number">02</span><span class="artifact-status">Gate 2 已确认</span></div>
+          <h3>交互原型</h3><p class="artifact-role">页面、状态与主流程</p>
+          <p class="artifact-description">可操作演示业务提交、AI 澄清、产品处理、进度与配置页面，不代表真实集成已完成。</p>
+          <div class="artifact-open"><span>进入原型</span><span>→</span></div>
+        </a>
+        <a class="artifact specification" href="specification/">
+          <div class="artifact-top"><span class="artifact-number">03</span><span class="artifact-status">Gate 3 待评审</span></div>
+          <h3>Specification</h3><p class="artifact-role">系统规则与集成合同</p>
+          <p class="artifact-description">18 个能力域、62 个 P0/P1 场景、状态机、事件、幂等、配置和 12 项执行阻断项。</p>
+          <div class="artifact-open"><span>评审规格</span><span>→</span></div>
+        </a>
+        <a class="artifact test-cases" href="test-cases/">
+          <div class="artifact-top"><span class="artifact-number">04</span><span class="artifact-status">44 条待执行</span></div>
+          <h3>测试用例</h3><p class="artifact-role">验证与发布门禁</p>
+          <p class="artifact-description">覆盖正常、异常、权限、边界、并发、幂等、移动端和运维场景，可搜索和筛选。</p>
+          <div class="artifact-open"><span>检查用例</span><span>→</span></div>
+        </a>
+        <a class="artifact archive" href="prd/">
+          <div class="artifact-top"><span class="artifact-number">05</span><span class="artifact-status">Gate 3 待评审</span></div>
+          <h3>精简 PRD</h3><p class="artifact-role">跨团队评审与归档</p>
+          <p class="artifact-description">汇总用户、旅程、页面、业务规则、指标、验收和发布原则，具体系统规则引用 Specification。</p>
+          <div class="artifact-open"><span>阅读 PRD</span><span>→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="preview-band" id="prototype-preview">
+      <div class="preview-inner">
+        <div class="preview-head">
+          <div><p class="section-index">02 · 原型预览</p><h2>从业务诉求到可追踪进度</h2><p>当前原型使用演示数据，确认页面结构和交互。云效、钉钉、知识库和 OpenAI 的真实配置必须在 Gate 3 单独验证。</p></div>
+          <a class="preview-link" href="prototype/?v=0.9#create">打开完整原型 →</a>
+        </div>
+        <div class="prototype-window" aria-label="业务需求智能提交平台原型预览">
+          <div class="window-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="window-address">prototype/?v=0.9#create</span></div>
+          <iframe src="prototype/?v=0.9#create" title="业务需求智能提交平台原型" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="review">
+      <div class="section-head"><p class="section-index">03 · 阶段门禁</p><h2>当前停在执行就绪评审</h2><p class="section-description">Gate 3 通过前可以继续核对规格和真实集成参数，但不能将页面或文档状态解释为已经批准研发开工。</p></div>
+      <div class="gate-list">
+        <article class="gate"><p class="gate-step">GATE 1 · 已通过</p><h3>范围确认</h3><p>目标、用户、一期范围、非目标和产品大师分析边界已经确认。</p></article>
+        <article class="gate"><p class="gate-step">GATE 2 · 已通过</p><h3>方案评审</h3><p>端到端业务流程、页面方案、工作项映射、人员路由与三个通知事件已经确认。</p></article>
+        <article class="gate"><p class="gate-step">GATE 3 · 待评审</p><h3>执行就绪</h3><p>需关闭 12 项集成与治理阻断项，确认 62 个场景和 44 条测试用例可执行。</p></article>
+        <article class="gate"><p class="gate-step">GATE 4 · 未开始</p><h3>验收与发布</h3><p>真实环境执行全部 P0/P1 测试，形成发布、回滚和上线通知证据。</p></article>
+      </div>
+    </section>
+
+    <section class="scope-band" id="scope">
+      <div class="section">
+        <div class="section-head"><p class="section-index">04 · 一期边界</p><h2>网站承接需求，云效承接研发</h2></div>
+        <div class="scope-grid">
+          <div class="scope-column include"><h3>一期包含</h3><ul>
+            <li>本地多账户、钉钉身份绑定与角色权限</li><li>产品大师澄清、四层分析、版本与人工接管</li><li>附件解析、授权知识库检索和历史需求导入</li><li>云效客户诉求创建、产品类型需求关联与进度同步</li><li>钉钉需求表回写、三类机器人通知和全链路审计</li>
+          </ul></div>
+          <div class="scope-column exclude"><h3>一期不包含</h3><ul>
+            <li>部门负责人审核、批准/驳回和通用流程引擎</li><li>钉钉 SSO、自助注册和钉钉待办</li><li>自动创建云效产品类型需求或替代研发管理</li><li>AI 自动决定最终优先级、排期或是否开发</li><li>启用钉钉之外的机器人通道</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><span>REQ-20260907-001 · v0.9 · Gate 3 待评审</span><div class="footer-links"><a href="review-record.md">评审记录</a><a href="specification/">阻断项清单</a></div></div></footer>
+</body>
+</html>
