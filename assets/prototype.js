@@ -1271,17 +1271,20 @@
   const compactReceiptForUrl = (record) => ({
     id: record.id,
     title: record.title,
-    background: record.background || "",
-    expectedChange: record.expectedChange || "",
     productManager: record.productManager,
-    analysis: record.analysis,
-    submitter: record.submitter,
+    analysis: {
+      version: Number(record.analysis?.version) || 1,
+      completeness: Math.max(0, Math.min(100, Number(record.analysis?.completeness) || 0)),
+    },
+    submitter: {
+      name: record.submitter?.name || "李娜",
+    },
     status: record.status,
     syncStatus: record.syncStatus,
     createdAt: record.createdAt,
     updatedAt: record.updatedAt || record.createdAt,
     sourceMode: state.mode === "server" ? "server" : "static",
-    timeline: record.timeline || [],
+    timeline: (record.timeline || []).slice(0, 12),
   });
 
   const buildShareUrl = (record) => {
