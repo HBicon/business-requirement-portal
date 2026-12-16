@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="业务需求智能提交平台 Gate 2 已确认可交互原型">
-  <title>需求智理 | Gate 2 已确认原型</title>
+  <meta name="description" content="业务需求智能提交平台：支持授权登录、四层分析确认、正式提交回执与进度查询">
+  <meta name="portal-runtime" content="static">
+  <title>需求智理 | 业务需求智能提交平台</title>
   <link rel="stylesheet" href="../assets/prototype.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../assets/lucide.min.js" defer></script>
   <script src="../assets/prototype.js" defer></script>
 </head>
 <body>
@@ -17,13 +18,13 @@
       <span class="brand-mark" aria-hidden="true">需</span>
       <span class="brand-copy">
         <strong>业务需求智能提交平台</strong>
-        <small>REQ-20260907-001 · v0.9 · 产品大师驱动</small>
+        <small>REQ-20260907-001 · v1.0 · 全栈提交版</small>
       </span>
     </div>
     <nav class="review-actions" aria-label="评审材料">
-      <a href="../proposal.md">查看 Proposal</a>
-      <span class="status-badge demo">演示数据</span>
-      <span class="status-badge confirmed">Gate 2 已通过</span>
+      <button class="status-badge mode" type="button" id="runtime-mode-badge">检测运行模式</button>
+      <span class="status-badge demo">合成演示数据</span>
+      <button class="status-badge confirmed" type="button" id="open-guide">使用说明</button>
     </nav>
   </header>
 
@@ -83,8 +84,8 @@
               </ul>
             </div>
             <div class="login-proof">
-              <span><i data-lucide="shield-check" aria-hidden="true"></i>企业内部系统</span>
-              <span>OpenAI 云端处理需遵守数据授权策略</span>
+              <span><i data-lucide="shield-check" aria-hidden="true"></i>公司授权访问 · 本地账号会话</span>
+              <span id="runtime-mode-hint">正在检测本地全栈服务或 Shanhs Docs 静态模式...</span>
             </div>
           </div>
           <div class="login-form-panel">
@@ -106,6 +107,7 @@
               <div class="login-options"><label class="check-label"><input type="checkbox" checked>保持登录</label><button class="text-button" type="button" id="forgot-password">忘记密码</button></div>
               <button class="primary-button wide" type="submit"><i data-lucide="log-in" aria-hidden="true"></i>登录</button>
               <p class="form-message" id="login-message" aria-live="polite"></p>
+              <p class="login-demo-hint">演示账号：<code>li.na</code> / <code>prototype</code>，仅用于本原型流程验证。</p>
               <div class="identity-preview">
                 <i data-lucide="badge-check" aria-hidden="true"></i>
                 <span><b>已绑定钉钉身份</b><small>李娜 · 销售运营部 · 运营经理</small></span>
@@ -134,8 +136,10 @@
               <button class="icon-button mobile-menu" type="button" title="打开导航" aria-label="打开导航"><i data-lucide="menu" aria-hidden="true"></i></button>
               <div class="app-context"><span id="app-context-label">业务工作台</span><small id="sync-state"><i data-lucide="refresh-cw" aria-hidden="true"></i>通讯录已同步 · 10:18</small></div>
               <div class="app-header-actions">
+                <span class="runtime-badge" id="app-mode-badge">检测模式</span>
                 <button class="icon-button has-dot" type="button" title="通知" aria-label="查看通知"><i data-lucide="bell" aria-hidden="true"></i></button>
                 <button class="profile-button" type="button"><span id="profile-avatar">李</span><span><strong id="profile-name">李娜</strong><small id="profile-role">业务人员</small></span><i data-lucide="chevron-down" aria-hidden="true"></i></button>
+                <button class="icon-button" type="button" id="logout-button" title="退出登录" aria-label="退出登录"><i data-lucide="log-out" aria-hidden="true"></i></button>
               </div>
             </header>
 
@@ -146,10 +150,10 @@
                   <button class="primary-button" type="button" data-go="create"><i data-lucide="plus" aria-hidden="true"></i>提交新需求</button>
                 </div>
                 <div class="metric-strip">
-                  <div><span>处理中</span><strong>6</strong><small>2 项需要你补充</small></div>
-                  <div><span>本月已提交</span><strong>9</strong><small>较上月 +3</small></div>
+                  <div><span>处理中</span><strong id="metric-processing">6</strong><small>含本次新增提交</small></div>
+                  <div><span>本月已提交</span><strong id="metric-submitted">9</strong><small>服务端或本地持久化</small></div>
                   <div><span>已上线</span><strong>18</strong><small>近 12 个月</small></div>
-                  <div class="attention"><span>待我处理</span><strong>2</strong><small>AI 补充 / 分析确认</small></div>
+                  <div class="attention"><span>待我处理</span><strong id="metric-attention">2</strong><small>AI 补充 / 分析确认</small></div>
                 </div>
                 <div class="toolbar-row">
                   <label class="search-control"><i data-lucide="search" aria-hidden="true"></i><input type="search" placeholder="搜索需求标题或编号"></label>
@@ -159,7 +163,7 @@
                 <div class="table-wrap">
                   <table class="data-table request-table">
                     <thead><tr><th>需求</th><th>当前阶段</th><th>负责人</th><th>更新时间</th><th>下一步</th><th></th></tr></thead>
-                    <tbody>
+                    <tbody id="requests-table-body">
                       <tr data-go="clarify"><td><b>优化门店销售日报的异常提醒</b><small>REQ-20260907-023 · 销售运营</small></td><td><span class="status warning">AI 澄清中</span></td><td>李娜</td><td>今天 10:16</td><td class="next-action">回答 3 个问题</td><td><button class="icon-button" type="button" title="查看" aria-label="查看需求"><i data-lucide="chevron-right"></i></button></td></tr>
                       <tr data-go="progress"><td><b>回收订单审批增加超时提醒</b><small>REQ-20260901-016 · 业务中台</small></td><td><span class="status info">评审开发中</span></td><td>周远</td><td>昨天 16:42</td><td>查看云效进度</td><td><button class="icon-button" type="button" title="查看" aria-label="查看需求"><i data-lucide="chevron-right"></i></button></td></tr>
                       <tr><td><b>供应商结算明细支持按门店导出</b><small>REQ-20260826-009 · 财务运营</small></td><td><span class="status success">已上线</span></td><td>陈晨</td><td>09-05 18:20</td><td>查看上线说明</td><td><button class="icon-button" type="button" title="查看" aria-label="查看需求"><i data-lucide="chevron-right"></i></button></td></tr>
@@ -203,7 +207,7 @@
               </section>
 
               <section class="scene-panel" data-panel="clarify">
-                <div class="page-heading compact-heading"><p class="eyebrow">REQ-20260907-023 · AI 澄清中</p><h2>优化门店销售日报的异常提醒</h2><p>产品大师正在根据你的回答补齐关键业务信息。</p></div>
+                <div class="page-heading compact-heading"><p class="eyebrow" id="clarify-eyebrow">REQ-20260907-023 · AI 澄清中</p><h2 id="clarify-title">优化门店销售日报的异常提醒</h2><p>产品大师正在根据你的回答补齐关键业务信息。</p></div>
                 <div class="clarify-layout">
                   <section class="conversation-panel">
                     <header><div><span class="ai-avatar"><i data-lucide="sparkles"></i></span><span><b>产品大师</b><small>需求分析 Agent · 正在使用 v4.0</small></span></div><span class="live-indicator"><i></i>分析中</span></header>
@@ -223,44 +227,21 @@
 
               <section class="scene-panel" data-panel="analysis">
                 <div class="page-heading split-heading compact-heading">
-                  <div><p class="eyebrow">REQ-20260907-023 · 待确认分析</p><h2>确认产品大师的四层需求分析</h2><p>你可以逐项修订。任何修改都会生成新版本，并使旧确认失效。关联产品经理：<b id="analysis-product-manager">周远</b>。</p></div>
+                  <div><p class="eyebrow" id="analysis-eyebrow">REQ-20260907-023 · 待确认分析</p><h2 id="analysis-title">确认产品大师的四层需求分析</h2><p>你可以逐项修订。任何修改都会生成新版本，并使旧确认失效。关联产品经理：<b id="analysis-product-manager">周远</b>。</p></div>
                   <div class="version-control"><span>分析版本</span><select id="analysis-version"><option>v3 · 当前</option><option>v2</option><option>v1</option></select></div>
                 </div>
-                <div class="analysis-alert" id="analysis-alert"><span><i data-lucide="badge-check"></i><b>信息完整度 94%</b> · 产品大师未发现阻断提交的关键缺口</span><small>模型 gpt-5 · 知识引用 3 条 · 10:18 更新</small></div>
+                <div class="analysis-alert" id="analysis-alert"><span><i data-lucide="badge-check"></i><b>信息完整度 94%</b> · 当前分析可进入确认提交</span><small id="analysis-engine-note">流程演示分析 · 未接入真实模型</small></div>
                 <div class="analysis-grid">
-                  <article class="analysis-block business"><header><span><i data-lucide="briefcase-business"></i></span><div><small>WHY</small><h3>业务需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑业务需求" aria-label="编辑业务需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content>缩短区域经理识别门店经营异常的时间，使异常门店能够在日报生成后 1 小时内被发现并开始跟进，减少持续低销量和长期未开单情况。</div><footer><span>来源：原始描述 + 门店日报规范</span><span class="fact-chip">已确认事实</span></footer></article>
-                  <article class="analysis-block user"><header><span><i data-lucide="user-round-check"></i></span><div><small>WHO / WHAT</small><h3>用户需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑用户需求" aria-label="编辑用户需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content>区域经理需要在每天 10:00 前集中看到所辖门店的销量异常与未开单情况；门店负责人需要同步收到本人门店的异常提醒并及时反馈原因。</div><footer><span>来源：钉钉岗位 + 第 2 轮回答</span><span class="fact-chip">已确认事实</span></footer></article>
-                  <article class="analysis-block function"><header><span><i data-lucide="blocks"></i></span><div><small>HOW</small><h3>功能需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑功能需求" aria-label="编辑功能需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content>系统按门店计算近 7 日销量均值，识别当日销量低于均值 30% 或连续 2 日未开单的门店；生成异常清单，并通过钉钉向区域经理和对应门店负责人发送提醒。</div><footer><span>来源：澄清回答 + 销售管理 SOP</span><span class="fact-chip">已确认事实</span></footer></article>
-                  <article class="analysis-block quality"><header><span><i data-lucide="shield-check"></i></span><div><small>QUALITY</small><h3>非功能需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑非功能需求" aria-label="编辑非功能需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content>日报数据 9:00 完整后开始计算，10:00 前完成提醒；仅向有门店数据权限的人员展示明细；通知失败需重试并记录，失败不影响异常清单生成。</div><footer><span>来源：第 2 轮回答 + 权限规则</span><span class="inference-chip">含 AI 补全</span></footer></article>
+                  <article class="analysis-block business"><header><span><i data-lucide="briefcase-business"></i></span><div><small>WHY</small><h3>业务需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑业务需求" aria-label="编辑业务需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content data-analysis-key="business">缩短区域经理识别门店经营异常的时间，使异常门店能够在日报生成后 1 小时内被发现并开始跟进，减少持续低销量和长期未开单情况。</div><footer><span>来源：原始描述 + 门店日报规范</span><span class="fact-chip">已确认事实</span></footer></article>
+                  <article class="analysis-block user"><header><span><i data-lucide="user-round-check"></i></span><div><small>WHO / WHAT</small><h3>用户需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑用户需求" aria-label="编辑用户需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content data-analysis-key="user">区域经理需要在每天 10:00 前集中看到所辖门店的销量异常与未开单情况；门店负责人需要同步收到本人门店的异常提醒并及时反馈原因。</div><footer><span>来源：钉钉岗位 + 第 2 轮回答</span><span class="fact-chip">已确认事实</span></footer></article>
+                  <article class="analysis-block function"><header><span><i data-lucide="blocks"></i></span><div><small>HOW</small><h3>功能需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑功能需求" aria-label="编辑功能需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content data-analysis-key="function">系统按门店计算近 7 日销量均值，识别当日销量低于均值 30% 或连续 2 日未开单的门店；生成异常清单，并通过钉钉向区域经理和对应门店负责人发送提醒。</div><footer><span>来源：澄清回答 + 销售管理 SOP</span><span class="fact-chip">已确认事实</span></footer></article>
+                  <article class="analysis-block quality"><header><span><i data-lucide="shield-check"></i></span><div><small>QUALITY</small><h3>非功能需求</h3></div><button class="icon-button edit-analysis" type="button" title="编辑非功能需求" aria-label="编辑非功能需求"><i data-lucide="pencil"></i></button></header><div class="analysis-content" data-analysis-content data-analysis-key="quality">日报数据 9:00 完整后开始计算，10:00 前完成提醒；仅向有门店数据权限的人员展示明细；通知失败需重试并记录，失败不影响异常清单生成。</div><footer><span>来源：第 2 轮回答 + 权限规则</span><span class="inference-chip">含 AI 补全</span></footer></article>
                 </div>
                 <div class="analysis-footer"><div><i data-lucide="history"></i><span id="analysis-save-state">所有内容已保存 · 修改会生成 v4</span></div><div><button class="secondary-button" type="button" data-go="clarify">继续补充</button><button class="primary-button" id="confirm-analysis" type="button"><i data-lucide="check" aria-hidden="true"></i>确认分析并提交</button></div></div>
               </section>
 
               <section class="scene-panel" data-panel="progress">
-                <div class="page-heading split-heading compact-heading"><div><p class="eyebrow">REQ-20260901-016</p><h2>回收订单审批增加超时提醒</h2><p>从业务提交、产品输出关联到上线通知的完整进度。</p></div><span class="status success large-status">已上线</span></div>
-                <div class="progress-summary">
-                  <div><span>产品负责人</span><strong>周远</strong></div><div><span>上线时间</span><strong>今天 10:00</strong></div><div><span>最近同步</span><strong>今天 10:02</strong></div><button class="secondary-button" id="refresh-progress" type="button"><i data-lucide="refresh-cw"></i>同步云效进度</button>
-                </div>
-                <div class="progress-layout">
-                  <section class="timeline-panel">
-                    <h3>处理进度</h3>
-                    <ol class="timeline">
-                      <li class="done"><span><i data-lucide="check"></i></span><div><b>业务需求已提交</b><p>四层分析由李娜确认</p><small>09-01 10:22</small></div></li>
-                      <li class="done"><span><i data-lucide="check"></i></span><div><b>客户诉求已创建</b><p>YF-BR-2841 · 机器人已通知关联产品经理<span id="progress-notified-manager">周远</span></p><small>09-01 10:23</small></div></li>
-                      <li class="done"><span><i data-lucide="check"></i></span><div><b>产品人员路由完成</b><p>周远 · CRM 产品线</p><small>09-01 14:08</small></div></li>
-                      <li class="done"><span><i data-lucide="check"></i></span><div><b>产品类型需求已输出并关联</b><p>YF-DEV-1938 · 机器人已通知提交人李娜</p><small>09-02 11:30</small></div></li>
-                      <li class="done"><span><i data-lucide="check"></i></span><div><b>评审开发与测试完成</b><p>执行状态来自云效</p><small>09-06 18:20</small></div></li>
-                      <li class="done"><span><i data-lucide="rocket"></i></span><div><b>需求已上线</b><p>产品协同机器人已通知提交人李娜</p><small>今天 10:01</small></div></li>
-                    </ol>
-                  </section>
-                  <aside class="integration-panel">
-                    <h3>关联信息</h3>
-                    <div class="integration-item"><span class="system-logo yunxiao">云</span><div><small>云效 · 客户诉求</small><b>YF-BR-2841</b><a href="#">在云效中查看 <i data-lucide="external-link"></i></a></div><span class="status success">正常</span></div>
-                    <div class="relation-line"><i data-lucide="link-2"></i><span>钉钉需求收集表已更新</span></div>
-                    <div class="integration-item"><span class="system-logo dev">研</span><div><small>云效 · 产品类型需求</small><b>YF-DEV-1938</b><a href="#">在云效中查看 <i data-lucide="external-link"></i></a></div><span class="status success">正常</span></div>
-                    <div class="notice-history"><h4>机器人通知</h4><p><i data-lucide="circle-check"></i><span><b>上线通知已送达提交人</b><small>今天 10:01 · 李娜</small></span></p><p><i data-lucide="circle-check"></i><span><b>关联通知已送达提交人</b><small>09-02 11:31 · 李娜</small></span></p></div>
-                  </aside>
-                </div>
+                <div id="progress-content"></div>
               </section>
 
               <section class="scene-panel" data-panel="approval">
@@ -371,8 +352,45 @@
 
   <dialog class="confirm-dialog" id="analysis-dialog">
     <div class="dialog-head"><div><span class="dialog-icon success"><i data-lucide="check"></i></span><div><h2>确认四层需求分析？</h2><p>确认后正式提交并直接进入产品需求池</p></div></div><button class="icon-button" type="button" data-close-dialog="analysis-dialog" aria-label="关闭"><i data-lucide="x"></i></button></div>
-    <div class="dialog-body"><p>系统将锁定当前 v3 版本，并异步创建云效“客户诉求”、更新钉钉“需求收集”表；一期不进入需求审核。</p><label class="check-label"><input type="checkbox" id="confirm-understanding">我已核对业务需求、用户需求、功能需求和非功能需求</label><div class="dialog-notice"><i data-lucide="bot"></i><span>关联产品经理：<b id="analysis-dialog-product-manager">周远</b>。客户诉求创建成功后，配置的钉钉机器人将只通知该人员。</span></div></div>
+    <div class="dialog-body">
+      <p>系统将锁定当前 <b id="analysis-dialog-version">v3</b> 版本并生成正式需求提交记录。<span id="analysis-dialog-mode-note">当前演示环境不连接云效和钉钉外部系统。</span></p>
+      <label class="check-label"><input type="checkbox" id="confirm-understanding">我已核对业务需求、用户需求、功能需求和非功能需求</label>
+      <div class="dialog-notice"><i data-lucide="bot"></i><span>关联产品经理：<b id="analysis-dialog-product-manager">周远</b>。正式提交记录将绑定该人员作为默认跟进人。</span></div>
+      <p class="form-message" id="analysis-dialog-message" aria-live="polite"></p>
+    </div>
     <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog="analysis-dialog">取消</button><button class="primary-button" id="submit-analysis" type="button" disabled>确认并正式提交</button></div>
+  </dialog>
+
+  <dialog class="confirm-dialog receipt-dialog" id="receipt-dialog">
+    <div class="dialog-head"><div><span class="dialog-icon success"><i data-lucide="check"></i></span><div><h2>需求已正式提交</h2><p>已生成可追溯的需求编号和提交回执</p></div></div><button class="icon-button" type="button" data-close-dialog="receipt-dialog" aria-label="关闭"><i data-lucide="x"></i></button></div>
+    <div class="dialog-body">
+      <dl class="receipt-grid">
+        <div><dt>需求编号</dt><dd id="receipt-id">—</dd></div>
+        <div><dt>提交时间</dt><dd id="receipt-time">—</dd></div>
+        <div><dt>关联产品经理</dt><dd id="receipt-manager">—</dd></div>
+        <div><dt>当前状态</dt><dd id="receipt-status">—</dd></div>
+      </dl>
+      <p class="receipt-title" id="receipt-title"></p>
+      <div class="dialog-notice" id="receipt-notice"><i data-lucide="shield-check"></i><span></span></div>
+      <p class="form-message" id="receipt-message" aria-live="polite"></p>
+    </div>
+    <div class="dialog-actions receipt-actions">
+      <button class="secondary-button" id="copy-receipt" type="button"><i data-lucide="copy"></i>复制提交摘要</button>
+      <button class="secondary-button" id="copy-receipt-link" type="button"><i data-lucide="link"></i>复制分享链接</button>
+      <button class="primary-button" id="view-submitted-progress" type="button"><i data-lucide="arrow-right"></i>查看进度</button>
+    </div>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="guide-dialog">
+    <div class="dialog-head"><div><span class="dialog-icon info"><i data-lucide="book-open"></i></span><div><h2>使用说明与运行边界</h2><p>本版本在 Gate 2 原型基础上补齐可提交闭环</p></div></div><button class="icon-button" type="button" data-close-dialog="guide-dialog" aria-label="关闭"><i data-lucide="x"></i></button></div>
+    <div class="dialog-body guide-body">
+      <p><b>登录与访问：</b>Shanhs Docs 发布版启用公司授权登录，访问者需先通过 Boss 身份校验；进入页面后使用演示账号 <code>li.na</code> / <code>prototype</code> 体验业务人员会话。</p>
+      <p><b>本地全栈模式：</b>通过项目内 Node 服务运行时，登录会话、提交幂等和需求记录由服务端 SQLite 持久化。</p>
+      <p><b>静态发布模式：</b>部署到 Shanhs Docs 时没有后端服务，需求草稿与提交记录保存在当前浏览器，并可通过“复制分享链接”生成可回放的提交回执。</p>
+      <p><b>外部集成边界：</b>当前版本使用合成演示数据，不连接真实云效、钉钉需求表、机器人或 OpenAI；页面中的外部状态均明确标注为未接入或演示。</p>
+      <label class="check-label"><input type="checkbox" id="guide-read" checked>我已知晓上述运行模式与演示数据边界</label>
+    </div>
+    <div class="dialog-actions"><button class="primary-button" type="button" data-close-dialog="guide-dialog">我知道了</button></div>
   </dialog>
 
   <dialog class="confirm-dialog" id="product-output-dialog">

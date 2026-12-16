@@ -16,6 +16,8 @@
   --amber-soft: #fff4df;
   --red: #ba3b38;
   --red-soft: #fcedeb;
+  --green: var(--teal);
+  --green-soft: var(--teal-soft);
   --violet: #7047a6;
   --violet-soft: #f1ebf7;
   --shadow: 0 12px 36px rgba(24, 32, 42, 0.12);
@@ -51,9 +53,13 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
 .review-actions { gap: 10px; white-space: nowrap; }
 .review-actions a { color: var(--ink); font-size: 13px; font-weight: 650; }
 .status-badge { padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; font-weight: 700; }
+button.status-badge { cursor: pointer; }
 .status-badge.demo { color: var(--muted); background: var(--surface-soft); }
 .status-badge.review { color: var(--amber); background: var(--amber-soft); border-color: #f0d29d; }
 .status-badge.confirmed { color: var(--green); background: var(--green-soft); border-color: #b9ddcf; }
+.status-badge.mode { color: var(--primary-dark); background: var(--primary-soft); border-color: #b8d1f8; }
+.status-badge.mode.server { color: var(--teal); background: var(--teal-soft); border-color: #b9ddcf; }
+.status-badge.mode.static { color: var(--amber); background: var(--amber-soft); border-color: #f0d29d; }
 
 .review-layout { width: 100%; max-width: 1920px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 214px minmax(680px, 1fr) 292px; gap: 16px; align-items: start; }
 .scene-sidebar, .review-notes { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
@@ -138,6 +144,8 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
 .identity-preview b { font-size: 11px; }
 .identity-preview small { color: var(--muted); font-size: 10px; }
 .form-message { min-height: 18px; margin: 8px 0 0; color: var(--teal); font-size: 11px; }
+.login-demo-hint { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.login-demo-hint code, .guide-body code { padding: 1px 4px; border-radius: 3px; color: var(--primary-dark); background: var(--primary-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
 
 /* 基础控件 */
 .primary-button, .secondary-button, .danger-button { min-height: 36px; padding: 8px 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 5px; font-size: 12px; font-weight: 750; white-space: nowrap; }
@@ -180,6 +188,8 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
 .app-context small { display: flex; align-items: center; gap: 4px; color: var(--subtle); font-size: 9px; }
 .app-context small svg { width: 11px; height: 11px; }
 .app-header-actions { display: flex; align-items: center; gap: 8px; }
+.runtime-badge { padding: 4px 7px; border-radius: 4px; color: var(--muted); background: var(--surface-soft); font-size: 9px; font-weight: 750; white-space: nowrap; }
+.runtime-badge.server { color: var(--teal); background: var(--teal-soft); }
 .profile-button { padding: 3px 0 3px 5px; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--ink); }
 .profile-button > span:first-child { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--teal); font-size: 10px; font-weight: 800; }
 .profile-button > span:nth-child(2) { display: grid; gap: 1px; text-align: left; }
@@ -223,6 +233,9 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
 .data-table td:first-child b { display: block; min-width: 180px; color: var(--ink); font-size: 11px; }
 .data-table td small { display: block; margin-top: 4px; color: var(--subtle); font-size: 9px; white-space: nowrap; }
 .request-table tbody tr[data-go] { cursor: pointer; }
+.request-table tr.submitted-row { background: #f7fbff; }
+.request-table tr.submitted-row td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
+.request-table tr[data-requirement-id] { cursor: pointer; }
 .next-action { color: var(--primary) !important; font-weight: 700; }
 .status { display: inline-flex; align-items: center; width: max-content; padding: 4px 7px; border-radius: 4px; font-size: 9px; font-weight: 750; white-space: nowrap; }
 .status.warning { color: var(--amber); background: var(--amber-soft); }
@@ -381,6 +394,7 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
 .integration-item b { font-size: 10px; }
 .integration-item a { display: flex; align-items: center; gap: 3px; font-size: 8px; }
 .integration-item a svg { width: 9px; height: 9px; }
+.link-disabled { display: inline-block; color: var(--subtle); font-size: 9px; line-height: 1.4; }
 .relation-line { display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--teal); font-size: 8px; font-weight: 700; }
 .relation-line svg { width: 13px; height: 13px; }
 .notice-history { margin-top: 5px; padding-top: 11px; display: grid; gap: 9px; border-top: 1px solid var(--line); }
@@ -390,6 +404,8 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
 .notice-history svg { width: 14px; height: 14px; }
 .notice-history b { color: var(--ink); font-size: 9px; }
 .notice-history small { color: var(--subtle); font-size: 8px; }
+.notice-history p.notice-pending { color: var(--muted); }
+.notice-history p.notice-pending svg { color: var(--subtle); }
 
 /* 人员路由 */
 .approval-layout { min-height: 560px; display: grid; grid-template-columns: 230px minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -514,6 +530,15 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
 .dialog-notice { margin-top: 13px; padding: 10px; display: flex; gap: 7px; color: var(--primary-dark); background: var(--primary-soft); border-radius: 4px; font-size: 9px; line-height: 1.45; }
 .dialog-notice svg { width: 14px; height: 14px; }
 .dialog-actions { padding: 12px 18px; display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-soft); border-top: 1px solid var(--line); }
+.receipt-grid { margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.receipt-grid > div { padding: 10px; background: var(--surface-soft); border-radius: 5px; }
+.receipt-grid dt { color: var(--subtle); font-size: 9px; }
+.receipt-grid dd { margin: 4px 0 0; color: var(--ink); font-size: 11px; font-weight: 750; line-height: 1.4; overflow-wrap: anywhere; }
+.receipt-title { margin: 0 0 10px; padding: 11px 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; font-size: 12px; font-weight: 700; line-height: 1.5; }
+.receipt-actions { flex-wrap: wrap; }
+.receipt-actions .primary-button { margin-left: auto; }
+.guide-body p { margin: 0 0 11px; color: #44505e; font-size: 11px; line-height: 1.65; }
+.guide-body p:last-of-type { margin-bottom: 0; }
 .toast { min-width: 220px; padding: 11px 14px; position: fixed; z-index: 200; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 8px; color: #fff; background: #26313b; border-radius: 5px; box-shadow: var(--shadow); font-size: 11px; opacity: 0; transform: translateY(16px); pointer-events: none; transition: .2s ease; }
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast svg { width: 15px; height: 15px; color: #64d8c0; }
@@ -582,6 +607,7 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
   .app-sidebar nav button b, .app-sidebar-footer { display: none; }
   .app-header { height: 55px; padding: 0 11px; }
   .app-context small, .profile-button > span:nth-child(2), .profile-button > svg { display: none; }
+  .runtime-badge { display: none; }
   .app-content { min-height: 620px; padding: 14px 11px; }
   .page-heading h2, .compact-heading h2 { font-size: 18px; }
   .split-heading { align-items: flex-start; flex-direction: column; }
@@ -629,6 +655,10 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto; }
   .forbidden-state > div { width: 100%; flex-direction: column-reverse; }
   .note-list { columns: 1; }
   .review-rule { display: block; }
+  .receipt-grid { grid-template-columns: 1fr; }
+  .receipt-actions { align-items: stretch; flex-direction: column-reverse; }
+  .receipt-actions button { width: 100%; }
+  .receipt-actions .primary-button { margin-left: 0; }
   .toast { left: 14px; right: 14px; bottom: 14px; }
 }
 

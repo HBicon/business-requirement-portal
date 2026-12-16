@@ -7,3 +7,4 @@
 *.p12
 node_modules/
 dist/
+work/
