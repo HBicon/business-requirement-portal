@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="业务需求智能提交平台：Shanhs Docs 公司授权登录、产品大师澄清分析、需求提交与进度追踪">
+  <meta name="portal-runtime" content="static">
+  <meta name="portal-auth" content="shanhs-company">
+  <title>需求智理 | 业务需求智能提交平台</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.25a2684e.svg">
+  <link rel="stylesheet" href="assets/app.90daa176.css">
+  <script src="assets/lucide.34116928.js" defer></script>
+  <script src="assets/static-runtime.c3f6bdef.js" defer></script>
+  <script src="assets/app.5e73719d.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <section class="boot-screen" id="boot-screen" aria-live="polite">
+    <div class="boot-card">
+      <span class="brand-mark" aria-hidden="true">需</span>
+      <h1>业务需求智能提交平台</h1>
+      <p id="boot-message">正在连接服务端并校验 Shanhs Docs 授权会话…</p>
+      <button class="secondary-button" id="boot-retry" type="button" hidden>重新连接</button>
+    </div>
+  </section>
+
+  <section class="login-view" id="login-view" hidden aria-labelledby="login-title">
+    <div class="login-shell">
+      <div class="login-intro">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">需</span>
+          <span>
+            <strong>需求智理</strong>
+            <small>业务需求智能提交平台</small>
+          </span>
+        </div>
+        <div class="login-copy">
+          <p class="eyebrow">Shanhs Docs 公司授权</p>
+          <h1 id="login-title">业务需求，一次说清</h1>
+          <p id="login-intro-desc">公司授权进入，AI 逐轮澄清，提交后追踪进度。</p>
+        </div>
+        <ul class="login-points">
+          <li><i data-lucide="shield-check" aria-hidden="true"></i><span>公司授权登录，无账号密码</span></li>
+          <li><i data-lucide="messages-square" aria-hidden="true"></i><span id="login-feature-ai">AI 逐轮澄清关键信息</span></li>
+        </ul>
+      </div>
+      <div class="login-panel">
+        <div class="login-card">
+          <div class="login-card-head">
+            <span class="login-logo" aria-hidden="true">需</span>
+            <div>
+              <p class="eyebrow">公司授权入口</p>
+              <h2>Shanhs Docs 登录</h2>
+            </div>
+          </div>
+          <p class="login-desc" id="login-desc">Shanhs Docs 授权进入，无需账号密码，自动同步钉钉姓名、部门与岗位。</p>
+          <div class="notice-card">
+            <i data-lucide="badge-check" aria-hidden="true"></i>
+            <div>
+              <strong id="login-notice-title">自动同步钉钉资料</strong>
+              <span id="login-runtime-note">正在读取授权运行模式…</span>
+            </div>
+          </div>
+          <label class="field login-dev-account" id="login-dev-account-field" hidden>
+            <span id="login-dev-account-label">本地联调授权身份（仅开发模式）</span>
+            <select id="login-dev-account" aria-label="本地联调授权身份"></select>
+            <small id="login-dev-account-help">仅用于本地验证不同角色的 AI 交互与权限边界；生产环境由 Shanhs Docs 公司网关注入真实身份。</small>
+          </label>
+          <button class="primary-button wide" id="shanhs-login-button" type="button">
+            <i data-lucide="log-in" aria-hidden="true"></i>
+            <span>使用 Shanhs Docs 授权登录</span>
+          </button>
+          <p class="form-error" id="login-message" role="alert" hidden></p>
+          <p class="login-footnote" id="login-footnote">会话使用 HttpOnly Cookie 保护。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <aside class="app-sidebar" id="app-sidebar" aria-label="系统主导航">
+      <div class="sidebar-head">
+        <span class="brand-mark" aria-hidden="true">需</span>
+        <div class="sidebar-brand-copy">
+          <strong>需求智理</strong>
+          <small>业务需求提交平台</small>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="关闭导航">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav" id="app-nav"></nav>
+      <div class="sidebar-foot">
+        <span id="sidebar-environment">公司授权会话</span>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="sidebar-open" type="button" aria-label="打开导航">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+          <button class="icon-button sidebar-toggle" id="sidebar-toggle" type="button" aria-label="收起侧栏" title="收起侧栏">
+            <i data-lucide="panel-left-close" aria-hidden="true"></i>
+          </button>
+          <div class="topbar-title">
+            <h1 id="page-title">工作台</h1>
+            <p id="page-subtitle"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-chip" id="user-chip">
+            <span class="user-avatar" id="user-avatar">-</span>
+            <span class="user-meta">
+              <strong id="user-name">-</strong>
+              <small id="user-role">-</small>
+            </span>
+          </div>
+          <button class="icon-button" id="logout-button" type="button" title="退出登录" aria-label="退出登录">
+            <i data-lucide="log-out" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <main class="app-content" id="main-content" tabindex="-1">
+        <div class="runtime-banner" id="runtime-banner" role="note" hidden>
+          <i data-lucide="flask-conical" aria-hidden="true"></i>
+          <div>
+            <strong>Shanhs Docs 静态发布版</strong>
+            <span>数据存于当前浏览器，规则分析不连接真实模型与钉钉。</span>
+          </div>
+        </div>
+        <div id="view-root" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-form" id="dialog-form">
+      <div class="dialog-head">
+        <div>
+          <h2 id="dialog-title">操作</h2>
+          <p id="dialog-description"></p>
+        </div>
+        <button class="icon-button" type="button" id="dialog-close" aria-label="关闭">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="dialog-body" id="dialog-body"></div>
+      <p class="form-error" id="dialog-error" role="alert" hidden></p>
+      <div class="dialog-foot">
+        <button class="secondary-button" type="button" id="dialog-cancel">取消</button>
+        <button class="primary-button" type="submit" id="dialog-submit">确认</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="check-circle-2" aria-hidden="true"></i>
+    <span></span>
+  </div>
+</body>
+</html>

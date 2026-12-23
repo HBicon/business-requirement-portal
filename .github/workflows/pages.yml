@@ -30,7 +30,7 @@ jobs:
       - name: 打包静态站点
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
 
       - name: 发布到 Pages
         id: deployment
